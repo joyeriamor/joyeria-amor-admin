@@ -82,3 +82,16 @@ input,select,textarea{border-color:#ddd9e4}input:focus,select:focus,textarea:foc
 @media(max-width:780px){.shell{display:block}.view{padding:16px}.topbar{height:64px;padding:0 14px}.dash-welcome{padding:22px;min-height:125px;align-items:flex-start;flex-direction:column;gap:13px;margin-bottom:15px}.dash-welcome h1{font-size:25px}.dash-stats{gap:10px}.dash-stat{padding:13px}.dash-stat-head{margin-bottom:10px}.dash-stat-title{font-size:12px}.dash-stat-icon{width:32px;height:32px}.dash-stat-value{font-size:24px}.dash-secondary{grid-template-columns:1fr}.quick-panel .dash-quick{grid-template-columns:1fr 1fr}.chart-column{gap:2px}.chart-area{margin-left:12px;margin-right:12px}.dash-balance>div{min-width:100px}.dash-panel-head{padding:17px 17px 10px}.filter-form input{max-width:145px}}
 @media print{.dash-welcome{background:#fff!important;color:#222;border:1px solid #ddd}.dash-welcome p,.dash-welcome .welcome-date{color:#555}.dash-stat{border-color:#aaa}.dash-quick{display:none}}
 @media print{.printing-report #view>.view-header,.printing-report #view>.panel{display:none!important}.printing-report #reportResult .panel{box-shadow:none}.printing-report #reportResult .data-table th,.printing-report #reportResult .data-table td{font-size:10px;overflow-wrap:anywhere}.printing-report #reportResult .table-wrap{overflow:visible}.printing-report #reportResult{margin:0!important}}
+/* Calendar and loan plan: data-led layout, no background assets or extra requests. */
+.dash-secondary{grid-template-columns:1fr 1fr}
+.dash-secondary .quick-panel{grid-column:auto}
+.loan-preview{margin-top:18px}.loan-preview h3{margin-bottom:12px}
+.loan-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
+.loan-overview>div{border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#faf9fb;min-width:0}
+.loan-overview small{display:block;color:#746e7e;font-size:12px;margin-bottom:7px}
+.loan-overview strong{display:block;font-size:17px;font-weight:740;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.loan-overview .loan-total{background:#fceaf3;border-color:#f6cce1;color:#b30f5c}.loan-total small{color:#a04573}
+.loan-table-scroll{overflow:auto;max-height:292px;border-radius:12px;border:1px solid var(--line)}
+.loan-table th{position:sticky;top:0;z-index:1;white-space:nowrap}.loan-table td{padding:9px 12px;font-size:13px}
+.calendar-fields{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px}.calendar-fields .field{margin-top:6px}.calendar-fields input,.calendar-fields select{width:100%}
+@media(max-width:780px){.dash-secondary{grid-template-columns:1fr}.loan-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.loan-overview strong{font-size:15px}.calendar-fields{grid-template-columns:1fr}}
