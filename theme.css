@@ -201,3 +201,23 @@ input[type="checkbox"],input[type="radio"],.permission-table input[type=checkbox
 .photo-viewer-image img{display:block;max-width:100%;max-height:min(65vh,720px);width:auto;height:auto;object-fit:contain;border-radius:7px}
 .photo-viewer-status{color:var(--muted);text-align:center;font-size:14px;padding:15px}
 @media(max-width:520px){.employee-photo-field{align-items:flex-start;padding:12px;gap:12px}.employee-photo-edit-frame{width:83px;height:91px}.employee-photo-buttons button{padding:6px 8px}.photo-viewer-image{padding:12px}.photo-viewer-header{padding:12px}}
+
+/* Weekly payroll and bulk salary entry. */
+#modal:has(.payroll-wide){width:min(1160px,calc(100vw - 24px));max-width:none}
+.payroll-rule{margin-bottom:14px}
+.payroll-summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:10px;margin:0 0 15px}
+.payroll-summary-grid>div{display:flex;flex-direction:column;gap:5px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.payroll-summary-grid small,.payroll-inline-summary small{color:var(--muted);font-size:12px;font-weight:600}
+.payroll-summary-grid strong,.payroll-inline-summary strong{font-size:21px;font-weight:750;letter-spacing:-.5px}
+.payroll-control-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin-bottom:14px}
+.payroll-control-row .field{flex:1;min-width:150px}
+.payroll-inline-summary{display:flex;flex-direction:column;gap:4px;padding:7px 12px}
+.payroll-scroll{max-height:50vh;overflow:auto;margin:12px 0}
+.payroll-scroll thead{position:sticky;top:0;z-index:1}
+.payroll-scroll input[type=number]{width:140px;min-width:110px;padding:8px 9px}
+.payroll-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.payroll-check{display:flex;align-items:flex-start;gap:8px;padding:12px;border-radius:10px;background:var(--surface-2);font-size:13px;line-height:1.5;margin:12px 0;color:var(--ink)}
+.payroll-check input{width:16px;height:16px;flex:none;margin-top:2px}
+.payroll-motive{max-width:360px;white-space:normal;overflow-wrap:anywhere}
+.payroll-wide .row-actions{min-width:140px}
+@media(max-width:640px){.payroll-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.payroll-summary-grid strong{font-size:17px}.payroll-scroll{max-height:47vh}.payroll-control-row{gap:8px}}
