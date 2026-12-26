@@ -8,12 +8,15 @@ const fmt=s=>s.split("-").reverse().join("/");
 function matrix(data){
  if(!data?.can_export||!data.week)throw new Error("La semana aún no puede exportarse.");
  const w=data.week,dd=Array.from({length:w.day_count},(_,i)=>i),members=data.members,assignments=data.assignments;
- const get=id=>members.find(m=>m.employee_id===id),rec=(d,id)=>assignments.find(a=>a.day_index===d&&a.employee_id===id);
+ const get=id=>members.find(m=>m.employee_id===id),advisors=members.filter(m=>m.staff_kind==="advisor"),routes=advisors.filter(m=>!m.team_lead_id||m.team_lead_id===m.employee_id).map(m=>{
+ const group=m.team_lead_id?advisors.filter(a=>a.team_lead_id===m.team_lead_id):null;
+ return group?{...m,employee_name:m.route_name,employee_code:group.map(a=>a.employee_name+" ("+a.employee_code+")").join("\n"),group}:m;
+ }).sort((a,b)=>a.employee_name.localeCompare(b.employee_name,"es")),routeName=id=>{const a=get(id);return a?.route_name||a?.employee_name||"Asesor"},rec=(d,id)=>assignments.find(a=>a.day_index===d&&a.employee_id===id);
  const head=dd.map(i=>days[i]+"\n"+fmt(dayDate(w.starts_on,i)));
- const teams=[["Asesor / asesora",...head],...members.filter(m=>m.staff_kind==="advisor").map(m=>[m.employee_name+"\n"+m.employee_code,...dd.map(d=>{const t=assignments.filter(a=>a.day_index===d&&a.state==="assigned"&&a.advisor_id===m.employee_id).map(a=>get(a.employee_id)?.employee_name||"");return t.length?t.join("\n"):states[rec(d,m.employee_id)?.state||"pending"]})])];
- const assistants=[["Asistente",...head],...members.filter(m=>m.staff_kind==="assistant").map(m=>[m.employee_name+"\n"+m.employee_code,...dd.map(d=>{const a=rec(d,m.employee_id);return a?.state==="assigned"?get(a.advisor_id)?.employee_name||"Asesor":states[a?.state||"pending"]})])];
+ const teams=[["Asesor / ruta",...head],...routes.map(m=>[m.employee_name+"\n"+m.employee_code,...dd.map(d=>{const t=assignments.filter(a=>a.day_index===d&&a.state==="assigned"&&a.advisor_id===m.employee_id).map(a=>get(a.employee_id)?.employee_name||"");return t.length?t.join("\n"):m.group&&rec(d,m.employee_id)?.state==="solo"?"Salen sin asistentes":m.group&&rec(d,m.employee_id)?.state==="no_outing"?"No salen":states[rec(d,m.employee_id)?.state||"pending"]})])];
+ const assistants=[["Asistente",...head],...members.filter(m=>m.staff_kind==="assistant").map(m=>[m.employee_name+"\n"+m.employee_code,...dd.map(d=>{const a=rec(d,m.employee_id);return a?.state==="assigned"?routeName(a.advisor_id):states[a?.state||"pending"]})])];
  const range=fmt(w.starts_on)+" al "+fmt(dayDate(w.starts_on,w.day_count-1));
- return {range,start:w.starts_on,revision:w.revision,sections:[{name:"Equipos",title:"Equipos por asesor",rows:teams},{name:"Asistentes",title:"Distribución de asistentes",rows:assistants}]};
+ return {range,start:w.starts_on,revision:w.revision,sections:[{name:"Equipos",title:"Equipos por asesor o ruta",rows:teams},{name:"Asistentes",title:"Distribución de asistentes",rows:assistants}]};
 }
 const xml=s=>String(s??"").replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;");
 const declaration='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
