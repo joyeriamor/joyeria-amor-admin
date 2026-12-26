@@ -1,0 +1,81 @@
+/* Weekly dispatch planner, theme-aware and keyboard navigable. */
+.work-week-panel{padding:18px 20px;margin-bottom:18px}
+.work-week-nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.work-week-nav>#workPrev,.work-week-nav>#workNext{font-size:24px;line-height:1;padding:6px 12px}
+.work-week-period{padding:0 4px;min-width:200px}
+.work-week-period small,.work-stats small,.work-dialog-summary small{font-size:11px;font-weight:650;color:var(--muted);display:block;margin-bottom:5px}
+.work-week-period h2{font-size:19px;font-variant-numeric:tabular-nums}
+.work-week-controls{margin-left:auto;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.work-week-controls input{font-size:12px}
+.work-week-controls #workVoid{color:var(--danger,#bd4040)}
+.work-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:17px 0 13px}
+.work-stats>div{border:1px solid var(--line);background:var(--surface-2);border-radius:12px;padding:13px 15px;min-width:0}
+.work-stats strong{font-size:28px;font-weight:750;letter-spacing:-.8px;font-variant-numeric:tabular-nums;display:block;line-height:1.13}
+.work-stats>div>span{font-size:11px;color:var(--muted);display:block;margin-top:7px}
+.work-progress>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.work-progress strong{font-size:24px}
+.work-progress-track{height:7px;background:var(--surface-3);border-radius:16px;overflow:hidden;margin-top:14px}
+.work-progress-track>span{height:100%;display:block;background:var(--accent);transition:width .2s ease;border-radius:16px}
+.work-rule-row{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:13px}
+.work-rule-row strong{font-size:13px;display:block;margin-bottom:5px}
+.work-rule-row small{font-size:12px;line-height:1.5;color:var(--muted);display:block}
+.work-board-toolbar{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:17px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.work-board-toolbar p{font-size:12px;color:var(--muted);line-height:1.4;margin-top:5px}
+.work-legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+.work-legend span{display:flex;gap:5px;align-items:center;white-space:nowrap}
+.work-dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--line)}
+.work-dot.team{background:var(--accent)}
+.work-dot.pending{background:#dca74b}
+.work-dot.off{background:#9b9eaa}
+.work-grid-scroll{overflow:auto;max-height:min(72vh,790px);scrollbar-gutter:stable}
+.work-grid{width:100%;min-width:max-content;border-collapse:separate;border-spacing:0;font-size:12px;table-layout:auto}
+.work-grid th,.work-grid td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);vertical-align:top;text-align:left}
+.work-grid>thead{position:sticky;top:0;z-index:3}
+.work-grid>thead>tr>th{padding:0;background:var(--surface-2);min-width:142px}
+.work-grid>thead>tr>th:first-child{z-index:4;position:sticky;left:0;background:var(--surface-2)}
+.work-grid .work-advisor-heading{padding:15px!important;min-width:210px;width:210px}
+.work-advisor-heading small{display:block;color:var(--muted);font-weight:500;margin-top:5px}
+.work-day-button{display:flex;flex-direction:column;gap:4px;padding:12px 11px;border:0;width:100%;background:transparent;color:var(--ink);text-align:left}
+.work-day-button>strong{font-size:13px}
+.work-day-button>span{font-size:16px;font-weight:700;letter-spacing:-.2px}
+.work-day-button>small{color:var(--muted);font-size:11px}
+.work-grid th.day-complete{background:var(--accent-soft)}
+.work-grid th.day-complete .work-day-button small{color:var(--accent-text);font-weight:700}
+.work-grid tbody th,.work-grid tfoot th{position:sticky;left:0;z-index:2;background:var(--panel);min-width:210px;width:210px;padding:11px 11px;vertical-align:middle}
+.work-person{display:flex;align-items:center;gap:9px;min-width:0;text-align:left}
+.work-avatar{display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-text);flex-shrink:0;border-radius:10px;width:34px;height:34px;font-size:11px;font-weight:750}
+.work-person strong{display:block;font-size:12.5px;color:var(--ink);line-height:1.3;overflow-wrap:anywhere;font-weight:650}
+.work-person small{display:block;color:var(--muted);font-size:11px;line-height:1.3;margin-top:4px;font-weight:500}
+.work-grid tbody td{padding:6px;min-width:142px;width:clamp(142px,12vw,180px)}
+.work-cell{min-height:75px;width:100%;height:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:9px 9px;gap:8px;border:1px solid var(--line);border-radius:9px;color:var(--ink);text-align:left;background:var(--surface-2);transition:background .12s,border-color .12s}
+.work-cell:not(:disabled):hover{border-color:var(--accent);background:var(--accent-soft)}
+.work-cell:not(:disabled):focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.work-cell-pending{border-style:dashed;background:var(--panel)}
+.work-cell-pending .work-cell-head>span:first-child{color:var(--muted)}
+.work-cell-team{background:var(--accent-soft);border-color:var(--focus);color:var(--accent-text)}
+.work-cell-solo,.work-cell-no_outing{background:var(--surface-3)}
+.work-cell-head{display:flex;justify-content:space-between;gap:4px;align-items:center;width:100%;font-weight:700;font-size:12px}
+.work-add{font-size:16px;line-height:1;color:var(--accent-text)}
+.work-cell-blank{font-size:11px;line-height:1.3;color:var(--muted)}
+.work-team{display:flex;flex-flow:column nowrap;gap:4px;width:100%}
+.work-chip{background:var(--panel);border:1px solid var(--line);border-radius:6px;font-size:11.5px;font-weight:600;padding:5px 6px;color:var(--ink);line-height:1.25;white-space:normal;overflow-wrap:anywhere}
+.work-grid tfoot{position:sticky;bottom:0;z-index:3}
+.work-grid tfoot td{padding:6px;background:var(--surface-2)}
+.work-grid tfoot th{background:var(--surface-2);padding:10px 12px;z-index:4;font-size:12px}
+.work-available{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;border:1px solid var(--line);background:var(--panel);border-radius:8px;color:var(--ink);padding:9px;text-align:left;min-height:62px}
+.work-available:hover{border-color:var(--accent)}
+.work-available strong{font-size:14px}
+.work-available span{font-size:10.5px;line-height:1.3;white-space:normal;color:var(--muted)}
+.work-dialog{display:flex;flex-direction:column;gap:13px}
+.work-dialog-summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px}
+.work-dialog-summary strong{font-size:24px;font-weight:750;letter-spacing:-.6px}
+.work-decision-controls,.work-day-actions{display:flex;gap:6px;flex-wrap:wrap}
+.work-assistant-list{max-height:min(45vh,440px);overflow:auto;border:1px solid var(--line);border-radius:10px}
+.work-assistant-row{padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line)}
+.work-assistant-row:last-child{border-bottom:0}
+.work-assistant-row .work-person{flex:1}
+.work-assistant-row .work-day-actions{justify-content:flex-end}
+.work-assistant-row button{font-size:12px;padding:8px 10px}
+.work-dialog .dialog-actions{margin-top:0}
+@media(max-width:1000px){.work-week-controls{margin-left:0}.work-grid-scroll{max-height:65vh}.work-week-panel{padding:14px}.work-grid .work-advisor-heading,.work-grid tbody th,.work-grid tfoot th{min-width:180px;width:180px}}
+@media(max-width:640px){.work-week-period{min-width:155px}.work-week-period h2{font-size:16px}.work-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.work-stats strong{font-size:24px}.work-rule-row{align-items:flex-start;flex-direction:column}.work-board-toolbar{padding:13px}.work-grid .work-advisor-heading,.work-grid tbody th,.work-grid tfoot th{min-width:145px;width:145px;padding:7px!important}.work-grid tbody th .work-avatar{display:none}.work-grid tbody td{min-width:130px}.work-assistant-row{padding:9px 8px}.work-assistant-row .work-avatar{width:28px;height:28px}.work-day-actions button{font-size:11px;padding:6px}}
