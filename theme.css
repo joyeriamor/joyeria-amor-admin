@@ -154,3 +154,14 @@ input[type="checkbox"],input[type="radio"],.permission-table input[type=checkbox
 @media(max-width:500px){.auth-logo{width:103px;height:99px}.auth-brand{gap:11px;margin-bottom:17px}.auth-brand-caption{font-size:10px}.auth-footer .theme-toggle{margin-left:2px}.theme-palette-grid{gap:8px}.theme-sample-label{font-size:12px;padding:9px 8px}.theme-mode-grid{gap:6px}.theme-mode-content{font-size:11px;gap:4px}.theme-mode-icon{font-size:15px}.appearance-header{align-items:flex-start}}
 @media(max-height:650px) and (min-width:501px){.auth-logo{width:100px;height:96px}.auth-brand{margin-bottom:14px}}
 @media print{html,html[data-mode="dark"]{color-scheme:light!important;--bg:#fff;--ink:#222;--muted:#555;--panel:#fff;--side:#fff;--line:#ddd;--surface-2:#f2f2f2;--hover:#fff}.theme-toggle{display:none!important}.data-table th{color:#333!important;background:#eee!important}.data-table td,.panel{color:#222!important;background:#fff!important}.dash-welcome{background:white!important;color:#222!important}.dash-welcome p,.dash-welcome .welcome-date,.dash-welcome .welcome-eyebrow{color:#555!important}.pill{print-color-adjust:exact}}
+
+/* Keep the brand and the footer in view while only the menu list scrolls. */
+.sidebar{overflow:hidden}
+.sidebar .brand{flex:none}
+#navigation{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding-right:2px}
+.sidebar-bottom{flex:none;margin-top:0}
+@media(max-height:760px){
+  .sidebar .brand{margin-bottom:12px;padding-bottom:9px}
+  .sidebar-logo{width:92px;height:88px}
+  .sidebar-bottom{padding-top:13px}
+}
