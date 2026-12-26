@@ -4,20 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#bc1464">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <title>Joyería Amor | Administración</title>
 <link rel="stylesheet" href="styles.css?v=3">
 <link rel="stylesheet" href="login.css?v=2">
 <link rel="stylesheet" href="dashboard.css?v=5">
+<link rel="stylesheet" href="theme.css?v=1">
+<link rel="icon" type="image/webp" href="amor-color.webp">
+<script src="theme.js?v=1"></script>
 <script src="config.js" defer></script>
-<script src="app.js?v=5" defer></script>
+<script src="app.js?v=6" defer></script>
 </head>
 <body>
 <section id="loginScreen" class="login-screen">
   <div class="auth-frame">
     <header class="auth-brand" aria-label="Joyería Amor - Administración">
-      <div class="auth-seal" aria-hidden="true"><span>JA</span></div>
-      <div class="auth-wordmark"><span>JOYERÍA</span><strong>AMOR</strong></div>
+      <img class="auth-logo" src="amor-color.webp" alt="Joyería Amor de los Dos" width="711" height="684">
       <span class="auth-brand-divider" aria-hidden="true"></span>
       <span class="auth-brand-caption">ADMINISTRACIÓN<br>DEL PERSONAL</span>
     </header>
@@ -45,12 +47,13 @@
     </main>
     <footer class="auth-footer">
       <span class="auth-security-dot" aria-hidden="true"></span> Acceso exclusivo para personal autorizado
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Activar modo oscuro"><span data-theme-icon aria-hidden="true">☾</span><span data-theme-label>Modo oscuro</span></button>
     </footer>
   </div>
 </section>
 <div id="application" class="shell" hidden>
   <aside id="sidebar" class="sidebar">
-    <a href="#dashboard" class="brand"><span class="brand-mark">JA</span><span>JOYERÍA AMOR<small>ADMINISTRACIÓN</small></span></a>
+    <a href="#dashboard" class="brand" aria-label="Joyería Amor Administración, ir al resumen"><img class="sidebar-logo" src="amor-color.webp" alt="Joyería Amor de los Dos" width="711" height="684"><span class="brand-caption">ADMINISTRACIÓN</span></a>
     <nav id="navigation" aria-label="Menú principal"></nav>
     <div class="sidebar-bottom"><span class="status-dot"></span><span>Joyería Amor · Uso interno</span></div>
   </aside>
@@ -58,7 +61,7 @@
     <header class="topbar">
       <button id="menuToggle" type="button" class="icon-button mobile-only" aria-label="Abrir menú">☰</button>
       <div><div id="breadcrumb" class="breadcrumb">Administración / Resumen</div></div>
-      <div class="user-block"><span class="avatar" id="userInitials">JA</span><div><strong id="userName"></strong><small id="userRole"></small></div><button class="subtle" id="signout" type="button">Salir</button></div>
+      <div class="user-block"><button type="button" class="theme-toggle" data-theme-toggle aria-label="Activar modo oscuro"><span data-theme-icon aria-hidden="true">☾</span></button><span class="avatar" id="userInitials">JA</span><div><strong id="userName"></strong><small id="userRole"></small></div><button class="subtle" id="signout" type="button">Salir</button></div>
     </header>
     <section id="view" class="view" tabindex="-1" aria-live="polite"></section>
     <footer class="footer">Joyería Amor · Administración</footer>
