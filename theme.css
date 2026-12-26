@@ -171,3 +171,33 @@ input[type="checkbox"],input[type="radio"],.permission-table input[type=checkbox
 .employee-code-badge span{display:block;font-size:11px;font-weight:650;color:var(--accent-text);margin-bottom:4px}
 .employee-code-badge strong{font-size:19px;color:var(--accent-text);letter-spacing:-.4px}
 .employee-code-badge small{font-size:12px;color:var(--muted)}
+
+/* Employee portraits: compact inline thumbnails and a contained full preview. */
+.employee-list-person{display:flex;align-items:center;gap:11px;min-width:165px}
+.employee-photo-thumb,.employee-photo-edit-frame{position:relative;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;flex:none;background:var(--accent-soft);color:var(--accent-text);border:1px solid var(--line);border-radius:50%;width:44px;height:44px;padding:0}
+.employee-photo-thumb:is(button){cursor:zoom-in}
+.employee-photo-thumb:is(button):hover{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.employee-photo-thumb .photo-placeholder,.employee-photo-edit-frame .photo-placeholder{font-weight:750;font-size:15px;line-height:1}
+.employee-photo-img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.employee-photo-img[hidden],.photo-viewer-image img[hidden],.employee-photo-controls [hidden]{display:none!important}
+.employee-photo-large{width:70px;height:70px}
+.employee-photo-large .photo-placeholder{font-size:23px}
+.employee-photo-field{display:flex;align-items:center;gap:16px;border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:15px;margin:0 0 19px}
+.employee-photo-edit-frame{width:108px;height:108px;border-radius:12px}
+.employee-photo-edit-frame .employee-photo-img{object-fit:contain;background:var(--surface-2)}
+.employee-photo-edit-frame .photo-placeholder{font-size:18px}
+.employee-photo-controls{min-width:0;flex:1;display:flex;flex-direction:column;gap:7px}
+.employee-photo-controls strong{font-size:15px}
+.employee-photo-controls p{margin:0;overflow-wrap:anywhere}
+.employee-photo-buttons{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.employee-photo-buttons button{font-size:12px;padding:7px 11px;min-height:34px}
+.employee-photo-controls .photo-error{color:var(--red);font-size:12px;font-weight:600}
+.employee-photo-viewer{width:min(680px,calc(100vw - 28px));max-width:none;border:1px solid var(--line);border-radius:18px;padding:0;overflow:hidden;background:var(--panel);color:var(--ink);box-shadow:0 20px 70px rgba(0,0,0,.26)}
+.employee-photo-viewer::backdrop{background:rgba(9,9,15,.72)}
+.photo-viewer-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.photo-viewer-header strong,.photo-viewer-header small{display:block;overflow-wrap:anywhere}
+.photo-viewer-header strong{font-size:17px}.photo-viewer-header small{color:var(--muted);margin-top:3px}
+.photo-viewer-image{display:flex;align-items:center;justify-content:center;min-height:180px;padding:20px;background:var(--surface-2)}
+.photo-viewer-image img{display:block;max-width:100%;max-height:min(65vh,720px);width:auto;height:auto;object-fit:contain;border-radius:7px}
+.photo-viewer-status{color:var(--muted);text-align:center;font-size:14px;padding:15px}
+@media(max-width:520px){.employee-photo-field{align-items:flex-start;padding:12px;gap:12px}.employee-photo-edit-frame{width:83px;height:91px}.employee-photo-buttons button{padding:6px 8px}.photo-viewer-image{padding:12px}.photo-viewer-header{padding:12px}}
