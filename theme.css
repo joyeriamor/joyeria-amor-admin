@@ -45,7 +45,7 @@
 .sidebar .brand-caption{font-size:10px;font-weight:700;letter-spacing:1.7px;color:var(--muted);line-height:1.35}
 
 /* Login page follows the same selection and keeps the dark text in the logo readable. */
-#loginScreen{--auth-forest:var(--ink);--auth-ink:var(--ink);--auth-gold:var(--accent);--auth-paper:var(--panel);--auth-muted:var(--muted);
+#loginScreen{overflow:clip;--auth-forest:var(--ink);--auth-ink:var(--ink);--auth-gold:var(--accent);--auth-paper:var(--panel);--auth-muted:var(--muted);
   background:radial-gradient(ellipse at 8% 5%,var(--login-glow),transparent 46%),radial-gradient(ellipse at 95% 100%,var(--login-glow-2),transparent 45%),var(--login-bg)}
 #loginScreen::before,#loginScreen::after{border-color:var(--focus);opacity:.17;box-shadow:none}
 .auth-card{border-color:var(--line);box-shadow:0 20px 55px #00000010,0 2px 9px #00000008}
