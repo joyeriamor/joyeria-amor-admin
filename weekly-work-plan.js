@@ -10,58 +10,72 @@
  const dayIndex=word=>weekdays.findIndex(d=>word.length>=3&&d.startsWith(word));
  const emoji=/[\p{Extended_Pictographic}\p{Emoji_Presentation}\p{Emoji_Modifier}\u200D\uFE0E\uFE0F]/u;
  const stripDecoration=t=>t.replace(/^[\s*_:\-–—\p{Extended_Pictographic}\p{Emoji_Presentation}\p{Emoji_Modifier}\u200D\uFE0E\uFE0F]+/u,"").trim();
- function heading(line){
-   // WhatsApp bullets, stars and accents; accept abbreviated Wednesday and Saturday.
-   const raw=line.trim().replace(/^[^\p{L}\d]+/u,"");
-   // "Domingo a sábado", "de lunes a viernes", and decorated ranges.
-   const range=raw.match(/^(?:DE(?:L)?\s+)?([\p{L}]+)\.?(?:\s+(?:A|AL|HASTA)\s+|\s*[-–—]\s*)([\p{L}]+)\.?(.*)$/iu);
-   if(range){
-    const index=dayIndex(fold(range[1])),end=dayIndex(fold(range[2]));
-    if(index>=0&&end>=0)return {index,end,inline:stripDecoration(range[3])};
-   }
-   const m=raw.match(/^([\p{L}]+)\.?\s*(.*)$/u);
-   if(!m)return null;
-   const word=fold(m[1]);
-   const index=dayIndex(word);
-   if(index<0)return null;
-   let suffix=m[2].trim().replace(/^[*]+|[*]+$/g,"").trim().replace(/:\s*$/,""),inline="";
+ function dateParts(value){
+   const dated=fold(value).replace(/\bDE(L)?\b/g," ").replace(/\s+/g," ").trim();
+   if(!dated)return {};
+   const n=dated.match(/^(\d{1,2})(?:\s*[/.-]\s*(\d{1,2})(?:\s*[/.-]\s*(\d{2,4}))?|\s+([A-Z]+)(?:\s+(\d{2,4}))?)?\s*$/);
+   if(!n)return {invalid:true};
+   let month=n[2]?Number(n[2]):null,year=n[3]||n[5]?Number(n[3]||n[5]):null,day=Number(n[1]);
+   if(n[4]){month=months.findIndex(x=>n[4].length>=3&&x.startsWith(n[4]))+1;if(!month&&n[4].startsWith("SET"))month=9;}
+   if(day<1||day>31||(month!==null&&(month<1||month>12)))return {invalid:true};
+   if(year&&year<100)year+=2000;
+   return {day,month,year};
+ }
+ function headerTail(value,allowInline){
+   let suffix=value.trim().replace(/^[*]+|[*]+$/g,"").trim().replace(/:\s*$/,""),inline="";
    // Emoji decorations may separate the day/date from content on the same line.
    // Do not strip emojis from later route text; only the separator at the heading.
    const decorated=suffix.search(emoji);
    if(/^[:–—-]/.test(suffix)){inline=stripDecoration(suffix);suffix="";}
    else if(decorated>=0){
     const before=suffix.slice(0,decorated).trim().replace(/[:–—-]\s*$/,"").trim();
-    if(!before||/^\d/.test(before)){suffix=before;inline=stripDecoration(m[2].trim().slice(m[2].trim().search(emoji)));}
+    if(!before||/^\d/.test(before)){inline=stripDecoration(suffix.slice(decorated));suffix=before;}
     else {inline=stripDecoration(suffix);suffix="";}
    } else {
     const sep=suffix.match(/^(.*?)\s*[:–—]\s*(.+)$/);
     if(sep&&/^\d/.test(sep[1])){suffix=sep[1].trim();inline=stripDecoration(sep[2]);}
     else if(suffix&&!/^\d/.test(suffix)){
-     // A complete weekday followed by text also works without emoji or colon.
-     const full=fold(days[index])===word,decoratedHeader=raw!==line.trim();
-     if(full||decoratedHeader){inline=suffix;suffix="";}else return null;
+     if(allowInline){inline=suffix;suffix="";}else return null;
     }
    }
-   if(!suffix)return {index,inline};
-   const dated=fold(suffix).replace(/\bDE(L)?\b/g," ").replace(/\s+/g," ").trim();
-   let n=dated.match(/^(\d{1,2})(?:\s*[/.-]\s*(\d{1,2})(?:\s*[/.-]\s*(\d{2,4}))?|\s+([A-Z]+)(?:\s+(\d{2,4}))?)?\s*$/);
-   if(!n)return /^\d/.test(dated)?{index,inline,invalid:true}:null;
-   let month=n[2]?Number(n[2]):null,year=n[3]||n[5]?Number(n[3]||n[5]):null;
-   if(n[4]){month=months.findIndex(x=>n[4].length>=3&&x.startsWith(n[4]))+1;if(!month&&n[4].startsWith("SET"))month=9;}
-   if(year&&year<100)year+=2000;
-   return {index,inline,day:Number(n[1]),month,year};
+   return {...dateParts(suffix),inline};
+ }
+ function heading(line){
+   // WhatsApp bullets, stars and accents; accept abbreviated weekday names.
+   const raw=line.trim().replace(/^[^\p{L}\d]+/u,"");
+   // "Domingo a sábado", "martes 29 al sábado 2 de enero",
+   // and ranges with explicit months or numeric dates on both endpoints.
+   const range=raw.match(/^(?:DE(?:L)?\s+)?([\p{L}]+)\.?(?:\s+(\d.*?))?(?:\s+(?:A|AL|HASTA)\s+|\s*[-–—]\s*)([\p{L}]+)\.?(.*)$/iu);
+   if(range){
+    const index=dayIndex(fold(range[1])),end=dayIndex(fold(range[3]));
+    if(index>=0&&end>=0){
+     const from=dateParts(range[2]||""),to=headerTail(range[4],true);
+     return {index,end,...from,endDate:to,inline:to?.inline||""};
+    }
+   }
+   const m=raw.match(/^([\p{L}]+)\.?\s*(.*)$/u);
+   if(!m)return null;
+   const word=fold(m[1]),index=dayIndex(word);
+   if(index<0)return null;
+   const tail=headerTail(m[2],fold(days[index])===word||raw!==line.trim());
+   return tail?{index,...tail}:null;
  }
  function parse(text,start){
    const values={},errors=[],preamble=[];let block=null;
    function finish(){
     if(!block)return;
-    const val=clean(block.lines.join("\n")),iso=dateAt(start,block.index),[y,m,d]=iso.split("-").map(Number);
-    if(block.invalid){errors.push(days[block.index]+": no pude interpretar la fecha del encabezado.");return;}
-    if(block.day!==undefined&&(block.day!==d||(block.month!==null&&block.month!==m)||(block.year!==null&&block.year!==y))){errors.push(days[block.index]+": la fecha del mensaje no coincide con "+pretty(iso)+".");return;}
+    const val=clean(block.lines.join("\n")),last=block.end??block.index;
+    if(last<block.index){errors.push("El rango "+days[block.index]+" a "+days[last]+" atraviesa otra semana. Usa un rango de domingo a sábado.");return;}
+    const verifyDate=(index,parts)=>{
+     if(!parts)return true;
+     const iso=dateAt(start,index),[y,m,d]=iso.split("-").map(Number);
+     if(parts.invalid){errors.push(days[index]+": no pude interpretar la fecha del encabezado.");return false;}
+     if(parts.day!==undefined&&(parts.day!==d||(parts.month!==null&&parts.month!==m)||(parts.year!==null&&parts.year!==y))){errors.push(days[index]+": la fecha del mensaje no coincide con "+pretty(iso)+".");return false;}
+     return true;
+    };
+    if(!verifyDate(block.index,block)||!verifyDate(last,block.endDate))return;
     if(!val){errors.push(days[block.index]+": no contiene texto de trabajo.");return;}
     if(val.length>2000){errors.push(days[block.index]+": el texto supera 2,000 caracteres.");return;}
-    const last=block.end??block.index;
-    if(last<block.index){errors.push("El rango "+days[block.index]+" a "+days[last]+" atraviesa otra semana. Usa un rango de domingo a sábado.");return;}
     for(let i=block.index;i<=last;i++){
      if(values[i]!==undefined){errors.push(days[i]+": aparece más de una vez.");continue;}
      values[i]=val;
