@@ -107,3 +107,28 @@
 .work-route-option>span:last-child{flex:1}
 .work-route-option strong{font-size:12px;font-weight:650;display:block}
 .work-route-option small{font-size:11px;color:var(--muted);display:block;margin-top:3px}
+
+/* Plans pasted from advisors: separate from assistant assignment state. */
+.work-grid .work-plan-button{width:100%;margin-top:10px;text-align:center;font-size:11px;padding:7px 5px;border-color:var(--line);white-space:normal}
+.work-plan-cell{border-top:1px solid var(--line);padding-top:7px;width:100%;min-width:0;text-align:left}
+.work-plan-cell small{display:block;font-size:9px;letter-spacing:.045em;font-weight:750;color:var(--accent-text);margin-bottom:4px}
+.work-plan-cell span{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;line-height:1.35;color:var(--ink);font-weight:600}
+.work-plan-form{display:grid;gap:15px}
+.work-plan-period{display:flex;flex-direction:column;gap:4px;color:var(--ink)}
+.work-plan-period small{color:var(--muted);font-size:12px}
+.work-plan-form textarea{width:100%;resize:vertical;min-height:52px;line-height:1.45}
+.work-plan-actions{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-top:8px}
+.work-plan-actions small{font-size:12px;color:var(--muted)}
+.work-plan-actions button{flex-shrink:0}
+.work-plan-preview{display:grid;gap:9px}
+.work-plan-preview h3{font-size:15px;margin:0}
+.work-plan-preview p{margin:0}
+.work-plan-day{display:grid;gap:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px}
+.work-plan-day-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.work-plan-day-head label{display:flex;align-items:center;gap:8px;font-size:13px;margin:0;color:var(--ink)}
+.work-plan-day-head small{color:var(--muted);font-size:11px;font-weight:500}
+.work-plan-day textarea{background:var(--panel);font-size:12px;text-transform:uppercase}
+.work-plan-detail{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:12px;display:grid;gap:8px}
+.work-plan-detail-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.work-plan-detail-head button{font-size:12px}
+.work-plan-text{white-space:pre-wrap;overflow-wrap:anywhere;font-weight:600;font-size:13px;line-height:1.5;color:var(--ink)}
