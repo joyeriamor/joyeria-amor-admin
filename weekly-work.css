@@ -144,3 +144,14 @@
 .work-plan-conflict{font-size:11px;color:var(--danger);line-height:1.4}
 .work-blocked-notice{display:grid;gap:4px;background:var(--surface-3);color:var(--ink)}
 .work-blocked-notice p{margin:0;font-size:13px}
+
+/* Advisors can join as temporary team support. */
+.work-role-selector{display:flex;gap:7px;padding:4px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px}
+.work-role-selector button{flex:1;min-height:38px}
+.work-cell-support{background:var(--surface-3);border-color:var(--line)}
+.work-support-chips{width:100%;display:grid;gap:4px}
+.work-support-chip{font-size:10.5px;line-height:1.4;font-weight:650;color:var(--accent-text);overflow-wrap:anywhere;padding:5px 7px;background:var(--accent-soft);border-radius:5px}
+.work-current-team,.work-support-detail{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.work-current-team>strong,.work-support-detail>strong{display:block;font-size:12px;padding:9px 12px;background:var(--surface-2)}
+.work-support-detail>strong{color:var(--accent-text)}
+.work-assistant-row[hidden]{display:none}
