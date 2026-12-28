@@ -92,5 +92,6 @@
    if(preamble.length)errors.push("Hay texto antes del primer día. Revisa el mensaje o asigna ese texto manualmente.");
    return {values,errors};
  }
- window.JA_WORK_PLAN={parse,clean,days,dateAt};
+ const blocksAssignment=text=>/^(NADA AGENDADO|PERMISO|NO TRABAJO|VACACIONES|DESCANSO)( (NADA AGENDADO|PERMISO|NO TRABAJO|VACACIONES|DESCANSO))*$/.test(String(text||"").toLocaleUpperCase("es-MX").replace(/[^\p{L}\p{N}]+/gu," ").trim());
+ window.JA_WORK_PLAN={parse,clean,days,dateAt,blocksAssignment};
 })();

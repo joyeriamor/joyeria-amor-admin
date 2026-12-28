@@ -132,3 +132,15 @@
 .work-plan-detail-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .work-plan-detail-head button{font-size:12px}
 .work-plan-text{white-space:pre-wrap;overflow-wrap:anywhere;font-weight:600;font-size:13px;line-height:1.5;color:var(--ink)}
+
+/* No-work plans block assistant allocation but remain editable through the plan dialog. */
+.work-cell-blocked{background:var(--surface-3);border-color:var(--line);color:var(--muted);border-style:solid}
+.work-cell-blocked .work-cell-head{color:var(--muted)}
+.work-cell-blocked:not(:disabled):hover{background:var(--surface-3);border-color:var(--muted)}
+.work-cell-blocked .work-plan-cell small{color:var(--muted)}
+.work-lock{font-size:12px;line-height:1}
+.work-dot.blocked{background:var(--muted)}
+.work-plan-block-badge{font-size:11px;font-weight:650;color:var(--muted);white-space:nowrap}
+.work-plan-conflict{font-size:11px;color:var(--danger);line-height:1.4}
+.work-blocked-notice{display:grid;gap:4px;background:var(--surface-3);color:var(--ink)}
+.work-blocked-notice p{margin:0;font-size:13px}
