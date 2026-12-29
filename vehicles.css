@@ -1,0 +1,35 @@
+/* Fleet registry: operational data with the same theme tokens as the administration. */
+.vehicle-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.vehicle-stat{display:flex;flex-direction:column;gap:7px;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;min-width:0}
+.vehicle-stat small,.vehicle-stat span{color:var(--muted);font-size:12px;line-height:1.35}
+.vehicle-stat small{font-weight:700}.vehicle-stat strong{font-size:clamp(21px,2.5vw,31px);letter-spacing:-.5px;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.vehicle-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--line)}
+.vehicle-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.vehicle-tabs button{font-size:12px}
+.vehicle-year{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.vehicle-year label{font-size:12px;font-weight:650;color:var(--muted)}
+.vehicle-year input{max-width:90px}
+.vehicle-filters select{max-width:360px}
+.vehicle-panel .data-table{font-size:13px}
+.vehicle-table th,.vehicle-table td{padding:12px 10px}
+.vehicle-table td{vertical-align:middle}
+.vehicle-plate{display:inline-block;border:1px solid var(--line);background:var(--surface-2);border-radius:5px;padding:5px 8px;font-weight:750;letter-spacing:.7px}
+.vehicle-vin{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:.15px}
+.vehicle-owner{display:block;min-width:125px;max-width:170px;white-space:normal;font-weight:600;font-size:12px;line-height:1.35}
+.vehicle-compliance-button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:0;border:0;background:transparent;border-radius:6px;text-align:left;color:var(--ink)}
+.vehicle-compliance-button:hover .pill{outline:1px solid var(--accent)}
+.vehicle-compliance-button small{color:var(--muted);font-size:10px}
+.vehicle-footer{padding:13px 16px;border-top:1px solid var(--line);line-height:1.45}
+.vehicle-wrap{white-space:normal;max-width:220px;min-width:110px;line-height:1.4}
+.vehicle-details strong{overflow-wrap:anywhere}
+.vehicle-history{display:grid;gap:8px;margin-top:18px}
+.vehicle-history h3{margin:12px 0 3px;font-size:15px}
+.vehicle-history-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2)}
+.vehicle-history-row strong,.vehicle-history-row small{display:block;overflow-wrap:anywhere}
+.vehicle-history-row small{font-size:11px;color:var(--muted);margin-top:4px}
+.vehicle-history-row>div{min-width:0}
+.vehicle-void-link{display:flex;justify-content:flex-end;margin-top:12px}
+#vehicleForm .field input,#vehicleForm .field select{width:100%}
+#vehicleForm [name="plate"],#vehicleForm [name="vin"],#vehicleForm [name="model"]{text-transform:uppercase}
+@media(max-width:1100px){.vehicle-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.vehicle-stat{padding:13px}.vehicle-toolbar{align-items:flex-start}.vehicle-tabs{width:100%}.vehicle-filters select{max-width:100%}.vehicle-toolbar,.vehicle-footer{padding:12px}.vehicle-table td,.vehicle-table th{padding:10px 8px}}
